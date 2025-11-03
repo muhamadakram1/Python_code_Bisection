@@ -1,0 +1,29 @@
+# Bisection Method Example
+# f(x) = x^3 - 5x + 1
+
+def f(x):
+    return x**3 - 5*x + 1
+
+# Inputs
+a = -2
+b = 0
+tolerance = 0.001
+iteration = 1
+
+if f(a) * f(b) > 0:
+    print("No root found in this interval.")
+else:
+    print("Iteration\t a\t\t b\t\t mid\t\t f(mid)")
+    while (b - a) >= tolerance:
+        mid = (a + b) / 2
+        print(f"{iteration}\t\t {a:.4f}\t {b:.4f}\t {mid:.4f}\t {f(mid):.4f}")
+
+        # Check the sign
+        if f(a) * f(mid) < 0:
+            b = mid
+        else:
+            a = mid
+
+        iteration += 1
+
+    print(f"\nApproximate root: {mid:.4f}")
